@@ -1,0 +1,291 @@
+/* GENERAL SETTINGS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background: #000000;
+    color: #ffffff;
+}
+
+/* MAIN CONTAINER */
+.container {
+    max-width: 1250px;
+    margin: auto;
+    display: flex;
+    min-height: 100vh;
+}
+
+/* LEFT SIDEBAR */
+.sidebar {
+    width: 260px;
+    padding: 25px;
+    border-right: 1px solid #2f3336;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+}
+
+.logo {
+    font-size: 40px;
+    font-weight: bold;
+    margin-bottom: 35px;
+}
+
+.nav {
+    font-size: 20px;
+    padding: 15px;
+    margin: 8px 0;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.nav:hover {
+    background: #181818;
+    color: #1d9bf0;
+}
+
+/* MAIN CONTENT */
+.main {
+    flex: 1;
+    max-width: 650px;
+    min-width: 0;
+    border-right: 1px solid #2f3336;
+}
+
+.header {
+    padding: 22px;
+    font-size: 22px;
+    font-weight: bold;
+    border-bottom: 1px solid #2f3336;
+    position: sticky;
+    top: 0;
+    background: rgba(0,0,0,0.95);
+    z-index: 5;
+}
+
+/* LOGIN PAGE */
+.login {
+    padding: 40px 25px;
+}
+
+.login h1 {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.login p {
+    color: #71767b;
+    margin-bottom: 20px;
+}
+
+/* INPUT FIELDS */
+input,
+textarea {
+    width: 100%;
+    padding: 16px;
+    margin: 12px 0;
+    background: #16181c;
+    color: white;
+    border: 1px solid #333639;
+    border-radius: 12px;
+    font-size: 16px;
+    outline: none;
+}
+
+input:focus,
+textarea:focus {
+    border-color: #1d9bf0;
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+/* BUTTONS */
+button {
+    background: #1d9bf0;
+    color: white;
+    border: none;
+    padding: 13px 25px;
+    border-radius: 30px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+    margin: 5px;
+}
+
+button:hover {
+    background: #1684d0;
+    transform: scale(1.03);
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+/* POST BOX */
+.post-box {
+    padding: 20px;
+    border-bottom: 1px solid #2f3336;
+}
+
+/* POSTS */
+.post {
+    padding: 22px;
+    border-bottom: 1px solid #2f3336;
+    transition: 0.2s;
+}
+
+.post:hover {
+    background: #080808;
+}
+
+.username {
+    font-weight: bold;
+    font-size: 16px;
+    color: #ffffff;
+}
+
+.post-text {
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 15px 0;
+    overflow-wrap: anywhere;
+}
+
+/* POST ACTIONS */
+.actions {
+    display: flex;
+    justify-content: flex-start;
+    gap: 45px;
+    margin-top: 15px;
+    color: #71767b;
+}
+
+.actions span {
+    cursor: pointer;
+    font-size: 15px;
+    transition: 0.2s;
+}
+
+.actions span:hover {
+    color: #1d9bf0;
+}
+
+/* RIGHT SIDEBAR */
+.right {
+    width: 300px;
+    padding: 25px;
+}
+
+.card {
+    background: #16181c;
+    padding: 22px;
+    border-radius: 18px;
+    margin-bottom: 20px;
+}
+
+.card h3 {
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.card p {
+    color: #71767b;
+    line-height: 1.6;
+}
+
+/* PROFILE PAGE */
+#profilePage {
+    min-height: 300px;
+}
+
+#profileInfo {
+    line-height: 2;
+    overflow-wrap: anywhere;
+}
+
+/* HIDDEN ELEMENTS */
+.hidden {
+    display: none !important;
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar {
+    width: 7px;
+}
+
+::-webkit-scrollbar-track {
+    background: #000;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #333;
+    border-radius: 10px;
+}
+
+/* MOBILE RESPONSIVE */
+@media screen and (max-width: 900px) {
+    .right {
+        display: none;
+    }
+
+    .sidebar {
+        width: 85px;
+        padding: 15px 8px;
+    }
+
+    .nav {
+        font-size: 14px;
+        padding: 12px 5px;
+        text-align: center;
+    }
+
+    .logo {
+        text-align: center;
+    }
+}
+
+@media screen and (max-width: 500px) {
+    .sidebar {
+        width: 65px;
+        padding: 10px 4px;
+    }
+
+    .nav {
+        font-size: 12px;
+        padding: 12px 2px;
+    }
+
+    .main {
+        width: calc(100% - 65px);
+    }
+
+    .header {
+        padding: 17px;
+        font-size: 19px;
+    }
+
+    .login {
+        padding: 25px 15px;
+    }
+
+    .login h1 {
+        font-size: 27px;
+    }
+
+    .post {
+        padding: 15px;
+    }
+
+    .actions {
+        gap: 25px;
+    }
+}

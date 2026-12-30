@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>X - Social Media</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #000;
+    color: white;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 250px;
+    padding: 25px;
+    border-right: 1px solid #333;
+}
+
+.logo {
+    font-size: 35px;
+    font-weight: bold;
+    margin-bottom: 35px;
+}
+
+.nav {
+    font-size: 19px;
+    margin: 25px 0;
+    cursor: pointer;
+}
+
+.nav:hover {
+    color: #1d9bf0;
+}
+
+.main {
+    flex: 1;
+    max-width: 600px;
+    border-right: 1px solid #333;
+}
+
+.header {
+    padding: 20px;
+    border-bottom: 1px solid #333;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.login {
+    padding: 30px;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 15px;
+    margin: 10px 0;
+    background: #111;
+    border: 1px solid #444;
+    border-radius: 8px;
+    color: white;
+    outline: none;
+}
+
+button {
+    background: #1d9bf0;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #1684d0;
+}
+
+.post-box {
+    padding: 20px;
+    border-bottom: 1px solid #333;
+}
+
+.post {
+    padding: 20px;
+    border-bottom: 1px solid #333;
+}
+
+.username {
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.post-text {
+    margin: 15px 0;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.actions {
+    display: flex;
+    gap: 35px;
+    color: #aaa;
+}
+
+.actions span {
+    cursor: pointer;
+}
+
+.actions span:hover {
+    color: #1d9bf0;
+}
+
+.right {
+    width: 250px;
+    padding: 20px;
+}
+
+.card {
+    background: #16181c;
+    padding: 20px;
+    border-radius: 15px;
+}
+
+.hidden {
+    display: none;
+}
+
+@media(max-width:750px) {
+    .right {
+        display: none;
+    }
+
+    .sidebar {
+        width: 75px;
+        padding: 15px 10px;
+    }
+
+    .nav {
+        font-size: 14px;
+    }
+
+    .logo {
+        font-size: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <div class="logo">𝕏</div>
+    <div class="nav" onclick="showHome()">🏠 Home</div>
+    <div class="nav" onclick="showProfile()">👤 Profile</div>
+    <div class="nav" onclick="logout()">🚪 Logout</div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+<div id="loginPage" class="login">
+    <h1>Welcome to X</h1>
+    <p style="color:#aaa;margin:15px 0">
+        Login or create your account
+    </p>
+
+    <input id="username" placeholder="Enter username">
+    <input id="password" type="password" placeholder="Enter password">
+
+    <button onclick="signup()">Sign Up</button>
+    <button onclick="login()">Login</button>
+</div>
+
+<div id="homePage" class="hidden">
+
+    <div class="header">Home</div>
+
+    <div class="post-box">
+        <textarea id="postInput"
+        placeholder="What is happening?!"></textarea>
+
+        <button onclick="sendPost()">Post</button>
+    </div>
+
+    <div id="posts"></div>
+
+</div>
+
+<div id="profilePage" class="hidden">
+    <div class="header">Your Profile</div>
+    <div class="post" id="profileInfo"></div>
+</div>
+
+</div>
+
+<!-- RIGHT SIDEBAR -->
+<div class="right">
+    <div class="card">
+        <h3>What's happening</h3>
+        <p style="color:#aaa;margin-top:15px">
+            Welcome to your social world!
+        </p>
+    </div>
+</div>
+
+</div>
+
+<script>
+
+// ACCOUNT SYSTEM
+let currentUser = localStorage.getItem("currentUser");
+
+let users = JSON.parse(
+    localStorage.getItem("users") || "{}"
+);
+
+let posts = JSON.parse(
+    localStorage.getItem("posts") || "[]"
+);
+
+function saveData() {
+    localStorage.setItem("users", JSON.stringify(users));
+    localStorage.setItem("posts", JSON.stringify(posts));
+}
+
+function signup() {
+    let u = document.getElementById("username").value.trim();
+    let p = document.getElementById("password").value;
+
+    if(!u || !p) {
+        alert("Enter username and password");
+        return;
+    }
+
+    if(users[u]) {
+        alert("Username already exists");
+        return;
+    }
+
+    users[u] = {
+        password: p,
+        following: []
+    };
+
+    saveData();
+    alert("Account created! Now login.");
+}
+
+function login() {
+    let u = document.getElementById("username").value.trim();
+    let p = document.getElementById("password").value;
+
+    if(users[u] && users[u].password === p) {
+        currentUser = u;
+        localStorage.setItem("currentUser", u);
+
+        document.getElementById("loginPage").classList.add("hidden");
+        document.getElementById("homePage").classList.remove("hidden");
+
+        renderPosts();
+    } else {
+        alert("Invalid username or password");
+    }
+}
+
+function logout() {
+    currentUser = null;
+    localStorage.removeItem("currentUser");
+
+    document.getElementById("homePage").classList.add("hidden");
+    document.getElementById("profilePage").classList.add("hidden");
+    document.getElementById("loginPage").classList.remove("hidden");
+}
+
+// POST SYSTEM
+function sendPost() {
+    let text = document.getElementById("postInput").value.trim();
+
+    if(!text) return;
+
+    posts.unshift({
+        id: Date.now(),
+        user: currentUser,
+        text: text,
+        likes: [],
+    });
+
+    saveData();
+
+    document.getElementById("postInput").value = "";
+
+    renderPosts();
+}
+
+// DISPLAY POSTS
+function renderPosts() {
+    let box = document.getElementById("posts");
+    box.innerHTML = "";
+
+    posts.forEach(post => {
+
+        let liked = post.likes.includes(currentUser);
+
+        let div = document.createElement("div");
+        div.className = "post";
+
+        let name = document.createElement("div");
+        name.className = "username";
+        name.textContent = "@" + post.user;
+
+        let content = document.createElement("div");
+        content.className = "post-text";
+        content.textContent = post.text;
+
+        let actions = document.createElement("div");
+        actions.className = "actions";
+
+        let like = document.createElement("span");
+        like.textContent = (liked ? "❤️ " : "🤍 ") + post.likes.length;
+        like.onclick = () => toggleLike(post.id);
+
+        let follow = document.createElement("span");
+
+        if(post.user !== currentUser) {
+            let following = users[currentUser].following.includes(post.user);
+            follow.textContent = following ? "Following" : "+ Follow";
+            follow.onclick = () => toggleFollow(post.user);
+        }
+
+        actions.append(like, follow);
+        div.append(name, content, actions);
+        box.appendChild(div);
+    });
+}
+
+// LIKE SYSTEM
+function toggleLike(id) {
+    let post = posts.find(p => p.id === id);
+
+    if(post.likes.includes(currentUser)) {
+        post.likes = post.likes.filter(u => u !== currentUser);
+    } else {
+        post.likes.push(currentUser);
+    }
+
+    saveData();
+    renderPosts();
+}
+
+// FOLLOW SYSTEM
+function toggleFollow(user) {
+    let following = users[currentUser].following;
+
+    if(following.includes(user)) {
+        users[currentUser].following =
+            following.filter(u => u !== user);
+    } else {
+        following.push(user);
+    }
+
+    saveData();
+    renderPosts();
+}
+
+// PROFILE
+function showProfile() {
+    if(!currentUser) return;
+
+    document.getElementById("homePage").classList.add("hidden");
+    document.getElementById("profilePage").classList.remove("hidden");
+
+    let myPosts = posts.filter(p => p.user === currentUser).length;
+
+    document.getElementById("profileInfo").textContent =
+        "Username: @" + currentUser +
+        " | Posts: " + myPosts +
+        " | Following: " + users[currentUser].following.length;
+}
+
+function showHome() {
+    if(!currentUser) return;
+
+    document.getElementById("profilePage").classList.add("hidden");
+    document.getElementById("homePage").classList.remove("hidden");
+
+    renderPosts();
+}
+
+// AUTO LOGIN
+if(currentUser && users[currentUser]) {
+    document.getElementById("loginPage").classList.add("hidden");
+    document.getElementById("homePage").classList.remove("hidden");
+    renderPosts();
+}
+
+</script>
+
+</body>
+</html>
